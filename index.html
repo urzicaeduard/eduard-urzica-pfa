@@ -84,8 +84,26 @@
   }
   .topnav .cta:hover{color:#fff;background:#333}
   .topnav .cta svg{width:12px;height:12px}
-  @media (max-width:900px){.topnav{flex-wrap:wrap}.topnav ul{order:3;width:100%;overflow-x:auto;white-space:nowrap;scrollbar-width:none;padding-bottom:2px}.topnav ul::-webkit-scrollbar{display:none}}
-  section[id],footer[id],#top{scroll-margin-top:72px}
+  .menu-btn{display:none}
+  @media (max-width:900px){
+    .topnav{flex-wrap:wrap;background:#fff;backdrop-filter:none;-webkit-backdrop-filter:none;margin-inline:-20px;padding-inline:20px}
+    .topnav .brand{margin-right:auto;padding-block:8px}
+    .menu-btn{
+      display:inline-flex;align-items:center;gap:9px;
+      font:inherit;letter-spacing:inherit;text-transform:inherit;color:var(--ink);
+      background:#fff;border:1px solid var(--line-strong);border-radius:100px;padding:8px 14px;cursor:pointer;
+      -webkit-tap-highlight-color:transparent;
+    }
+    .menu-btn span{position:relative;width:14px;height:8px;border-top:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transition:transform .2s}
+    .topnav.open .menu-btn{background:var(--ink);color:#fff;border-color:var(--ink)}
+    .topnav.open .menu-btn span{transform:rotate(90deg)}
+    .topnav ul{display:none;order:3;width:100%;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px;padding:6px 0 4px;border-top:1px solid var(--line);margin-top:4px}
+    .topnav.open ul{display:grid}
+    .topnav ul a{display:block;padding:13px 2px;color:var(--ink);border-bottom:1px solid var(--line)}
+    .topnav ul a::after{content:none}
+    .topnav ul li:nth-last-child(-n+2) a{border-bottom:0}
+  }
+  section[id],footer[id]{scroll-margin-top:72px}
 
   /* CTA butom + legături către site */
   .cta-btn{
@@ -219,7 +237,10 @@
   .ad .foot .btn{
     font-family:var(--body);font-size:13.5px;font-weight:600;
     background:#e6e6e6;color:var(--ink);border:none;padding:9px 14px;border-radius:7px;flex-shrink:0;
+    text-decoration:none;white-space:nowrap;transition:background .2s;
   }
+  .ad .foot .btn:hover{background:#d6d6d6}
+  .ad .foot .btn:active{transform:scale(.97)}
   .ad.text-only .body{padding-top:14px}
 
   /* text samples (pagini de site, poziționare) */
@@ -323,10 +344,8 @@
   .ad .who{min-width:0}
   @media (max-width:700px){
     body{font-size:16px;padding-inline:16px}
-    section[id],footer[id],#top{scroll-margin-top:104px}
-    .topnav{padding:10px 0;gap:8px 12px}
-    .topnav ul{gap:16px;margin-inline:-16px;padding-inline:16px;width:calc(100% + 32px)}
-    .topnav ul a{display:inline-block;padding-block:6px}
+    section[id],footer[id]{scroll-margin-top:76px}
+    .topnav{padding-block:10px;gap:8px 10px;margin-inline:-16px;padding-inline:16px}
     .hero h1{font-size:clamp(38px,12vw,52px)}
     .hero .role{font-size:19px}
     .lede{font-size:17px}
@@ -368,16 +387,18 @@
     .num b{font-size:32px}
     .num span{font-size:13px}
   }
+  @media (max-width:380px){.topnav{font-size:11px;letter-spacing:.05em;gap:8px}.menu-btn{padding:8px 11px;gap:7px}.topnav .cta{padding:8px 11px}.topnav .cta svg{display:none}}
   @media (max-width:350px){.num b{font-size:26px}.stat b{font-size:25px}.hero h1{font-size:36px}}
   @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none !important}}
 </style>
 </head>
 <body>
-<div class="wrap">
+<div class="wrap" id="top">
 
-  <nav class="topnav" id="top" aria-label="Secțiuni">
+  <nav class="topnav" aria-label="Secțiuni">
     <a class="brand" href="#top">Eduard Urzică</a>
-    <ul>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="meniu">Meniu <span aria-hidden="true"></span></button>
+    <ul id="meniu">
       <li><a href="#genex">GeneX</a></li>
       <li><a href="#zenstay">ZenStay</a></li>
       <li><a href="#raul">Frizerie</a></li>
@@ -436,7 +457,7 @@ Certificați ENplus A1 și ambalați în saci de 15 kg, cu eticheta la vedere.
 
 Intră pe site, spune-ne localitatea și cantitatea, iar echipa îți trimite oferta.</div>
         <img class="pic" src="img/genex_r1_centrala.jpg" alt="Sac de peleți GENEX în fața paleților înfoliați, imaginea reclamei">
-        <div class="foot"><div class="txt"><span class="site">genexcom.ro</span><div class="headline">Peleți GENEX pentru centrale</div></div><button class="btn" type="button">Află mai multe</button></div>
+        <div class="foot"><div class="txt"><span class="site">genexcom.ro</span><div class="headline">Peleți GENEX pentru centrale</div></div><a class="btn" href="https://genexcom.ro" target="_blank" rel="noopener">Află mai multe</a></div>
       </article>
 
       <article class="ad">
@@ -449,7 +470,7 @@ Vin ambalați în saci de 15 kg, cu etichetă ENplus și certificat HFA-ENplus-0
 
 Spune-ne localitatea și cantitatea, iar echipa îți trimite oferta.</div>
         <img class="pic tall" src="img/genex_r2_eticheta.jpg" alt="Sac GENEX Premium Wood Pellets cu sigiliul ENplus A1, imaginea reclamei">
-        <div class="foot"><div class="txt"><span class="site">genexcom.ro</span><div class="headline">Peleți ENplus A1 din rășinoase</div></div><button class="btn" type="button">Află mai multe</button></div>
+        <div class="foot"><div class="txt"><span class="site">genexcom.ro</span><div class="headline">Peleți ENplus A1 din rășinoase</div></div><a class="btn" href="https://genexcom.ro" target="_blank" rel="noopener">Află mai multe</a></div>
       </article>
 
       <article class="ad">
@@ -470,7 +491,7 @@ La GENEX producem peleți din rumeguș de rășinoase, certificați ENplus® A1,
 
 Prinde prețul de vară → trimite-ne localitatea și cantitatea, îți răspundem cu oferta.</div>
         <img class="pic" src="img/genex_r3_vara.jpg" alt="Peleți în palmă, imaginea reclamei de vară">
-        <div class="foot"><div class="txt"><span class="site">genexcom.ro</span><div class="headline">Peleți ENplus A1 la preț de vară</div></div><button class="btn" type="button">Află mai multe</button></div>
+        <div class="foot"><div class="txt"><span class="site">genexcom.ro</span><div class="headline">Peleți ENplus A1 la preț de vară</div></div><a class="btn" href="https://genexcom.ro" target="_blank" rel="noopener">Află mai multe</a></div>
       </article>
 
       <article class="ad">
@@ -483,7 +504,7 @@ Certificarea ENplus A1 o avem cu număr: HFA-ENplus-0341, ID RO 014, emisă de H
 
 Scrie-ne câți saci îți trebuie și pentru ce localitate, ca să știm ce putem duce acolo. Butonul de WhatsApp e pe pagină, dacă vrei răspuns pe loc.</div>
         <img class="pic" src="img/genex_r4_fabrica.jpg" alt="Banda de ambalare din fabrica GENEX, imaginea reclamei">
-        <div class="foot"><div class="txt"><span class="site">genexcom.ro</span><div class="headline">Peleți făcuți de noi, la Sărmaș</div><div class="desc">ENplus A1 · ID RO 014 · saci de 15 kg</div></div><button class="btn" type="button">Cere ofertă</button></div>
+        <div class="foot"><div class="txt"><span class="site">genexcom.ro</span><div class="headline">Peleți făcuți de noi, la Sărmaș</div><div class="desc">ENplus A1 · ID RO 014 · saci de 15 kg</div></div><a class="btn" href="https://genexcom.ro" target="_blank" rel="noopener">Cere ofertă</a></div>
       </article>
     </div>
 
@@ -513,7 +534,7 @@ Din 1995 facem un singur lucru: prelucrăm lemn. 30 de ani mai târziu, depozite
 
 Trimite dimensiunile și cantitatea → primești ofertă fermă în 24h.</div>
         <img class="pic" src="img/genex_cherestea.jpg" alt="Stivă de cherestea ambalată în depozitul GENEX">
-        <div class="foot"><div class="txt"><span class="site">genexcom.ro/overview</span><div class="headline">Cherestea direct de la fabrică. Din 1995.</div><div class="desc">Ofertă în 24h. Certificat C24 + FSC.</div></div><button class="btn" type="button">Trimite solicitarea</button></div>
+        <div class="foot"><div class="txt"><span class="site">genexcom.ro/overview</span><div class="headline">Cherestea direct de la fabrică. Din 1995.</div><div class="desc">Ofertă în 24h. Certificat C24 + FSC.</div></div><a class="btn" href="https://genexcom.ro/overview" target="_blank" rel="noopener">Trimite solicitarea</a></div>
       </article>
 
       <article class="ad">
@@ -533,7 +554,7 @@ GENEX COM, Harghita. Fabrică proprie din 1995.
 
 Spune-ne volumul lunar → construim oferta pe nevoile tale.</div>
         <img class="pic" src="img/genex_camioane.jpg" alt="Trei camioane GENEX COM în curtea fabricii">
-        <div class="foot"><div class="txt"><span class="site">genexcom.ro/overview</span><div class="headline">Furnizor de cherestea pentru șantiere și depozite</div><div class="desc">Preț stabil. Cantități de camion. Din 1995.</div></div><button class="btn" type="button">Cere ofertă</button></div>
+        <div class="foot"><div class="txt"><span class="site">genexcom.ro/overview</span><div class="headline">Furnizor de cherestea pentru șantiere și depozite</div><div class="desc">Preț stabil. Cantități de camion. Din 1995.</div></div><a class="btn" href="https://genexcom.ro/overview" target="_blank" rel="noopener">Cere ofertă</a></div>
       </article>
 
       <article class="ad">
@@ -551,7 +572,7 @@ Noi avem certificarea C24 pe producția proprie — certificat 1870-CPR-1634, em
 
 GENEX COM — fabrică din 1995, Harghita. Trimite lista de materiale → ofertă în 24h.</div>
         <img class="pic" src="img/genex_stive.jpg" alt="Stive de cherestea în curtea GENEX">
-        <div class="foot"><div class="txt"><span class="site">genexcom.ro/overview</span><div class="headline">Lemn de construcție certificat C24, de la producător</div><div class="desc">Sortat după rezistență. Nu după ochi.</div></div><button class="btn" type="button">Află mai multe</button></div>
+        <div class="foot"><div class="txt"><span class="site">genexcom.ro/overview</span><div class="headline">Lemn de construcție certificat C24, de la producător</div><div class="desc">Sortat după rezistență. Nu după ochi.</div></div><a class="btn" href="https://genexcom.ro/overview" target="_blank" rel="noopener">Află mai multe</a></div>
       </article>
 
       <article class="ad">
@@ -569,7 +590,7 @@ Grinzi și dulapi de la GENEX COM:
 
 Fabrică din 1995. Trimite lista de la meșter → ofertă fermă în 24h.</div>
         <img class="pic" src="img/genex_grinzi.jpg" alt="Grinzi din rășinoase">
-        <div class="foot"><div class="txt"><span class="site">genexcom.ro/overview</span><div class="headline">Grinzi C24 la dimensiunile tale, de la fabrică</div><div class="desc">Tăiate la comandă. Livrate la șantier.</div></div><button class="btn" type="button">Cere ofertă</button></div>
+        <div class="foot"><div class="txt"><span class="site">genexcom.ro/overview</span><div class="headline">Grinzi C24 la dimensiunile tale, de la fabrică</div><div class="desc">Tăiate la comandă. Livrate la șantier.</div></div><a class="btn" href="https://genexcom.ro/overview" target="_blank" rel="noopener">Cere ofertă</a></div>
       </article>
     </div>
 
@@ -595,7 +616,7 @@ Firmă din 1995. Nu camion din parcare.
 
 Rezervă-ți lemnele de iarnă la preț de vară → cere oferta.</div>
         <img class="pic" src="img/genex_lemn_foc.jpg" alt="Lemn de foc paletizat, în boxpaleți">
-        <div class="foot"><div class="txt"><span class="site">genexcom.ro/overview</span><div class="headline">Lemne de iarnă la preț de vară</div><div class="desc">Fag, paletizat, cu factură. Livrare organizată.</div></div><button class="btn" type="button">Cere ofertă</button></div>
+        <div class="foot"><div class="txt"><span class="site">genexcom.ro/overview</span><div class="headline">Lemne de iarnă la preț de vară</div><div class="desc">Fag, paletizat, cu factură. Livrare organizată.</div></div><a class="btn" href="https://genexcom.ro/overview" target="_blank" rel="noopener">Cere ofertă</a></div>
       </article>
 
       <article class="ad">
@@ -614,7 +635,7 @@ GENEX COM, Harghita. Din 1995.
 
 Compară și tu: cere oferta cu tot cu transport → răspundem în 24h.</div>
         <img class="pic" src="img/genex_busteni.jpg" alt="Bușteni de fag stivuiți">
-        <div class="foot"><div class="txt"><span class="site">genexcom.ro/overview</span><div class="headline">Lemn de foc paletizat. Cantitatea corectă, cu factură.</div><div class="desc">Fag crăpat, gata de ars. Firmă din 1995.</div></div><button class="btn" type="button">Cere ofertă</button></div>
+        <div class="foot"><div class="txt"><span class="site">genexcom.ro/overview</span><div class="headline">Lemn de foc paletizat. Cantitatea corectă, cu factură.</div><div class="desc">Fag crăpat, gata de ars. Firmă din 1995.</div></div><a class="btn" href="https://genexcom.ro/overview" target="_blank" rel="noopener">Cere ofertă</a></div>
       </article>
 
       <article class="ad">
@@ -632,7 +653,7 @@ Lambriul ăla vine de undeva — și de cele mai multe ori, vine dintr-o fabric�
 
 Renovezi o cameră sau o pensiune întreagă? Trimite suprafețele → ofertă în 24h.</div>
         <img class="pic" src="img/genex_lambriu.jpg" alt="Lamele de lambriu în mână">
-        <div class="foot"><div class="txt"><span class="site">genexcom.ro/overview</span><div class="headline">Lambriul din pensiunile care arată bine</div><div class="desc">Molid uscat corect, direct de la fabrică.</div></div><button class="btn" type="button">Cere ofertă</button></div>
+        <div class="foot"><div class="txt"><span class="site">genexcom.ro/overview</span><div class="headline">Lambriul din pensiunile care arată bine</div><div class="desc">Molid uscat corect, direct de la fabrică.</div></div><a class="btn" href="https://genexcom.ro/overview" target="_blank" rel="noopener">Cere ofertă</a></div>
       </article>
 
       <article class="ad">
@@ -651,7 +672,7 @@ La GENEX, lambriul iese din fabrică, nu din improvizație:
 
 Plătești o dată și rămâne frumos. Trimite dimensiunile → ofertă în 24h.</div>
         <img class="pic" src="img/genex_hala.jpg" alt="Pachete de cherestea rindeluită în hala GENEX">
-        <div class="foot"><div class="txt"><span class="site">genexcom.ro/overview</span><div class="headline">Lambriu la standard de fabrică, nu de improvizație</div><div class="desc">18 mm uniform, canturi teșite, de la producător.</div></div><button class="btn" type="button">Cere ofertă</button></div>
+        <div class="foot"><div class="txt"><span class="site">genexcom.ro/overview</span><div class="headline">Lambriu la standard de fabrică, nu de improvizație</div><div class="desc">18 mm uniform, canturi teșite, de la producător.</div></div><a class="btn" href="https://genexcom.ro/overview" target="_blank" rel="noopener">Cere ofertă</a></div>
       </article>
     </div>
     <div class="sub-head"><h3>Reclame noi, din noiembrie 2026</h3><small>campania de iarnă, cu alt unghi pe fiecare reclamă</small></div>
@@ -680,7 +701,7 @@ Ai un necesar concret? Trimite-ne dimensiunile, cantitățile și specificațiil
 📩 Solicită o ofertă de la producător!
 GENEX – Partenerul tău pentru aprovizionarea cu cherestea.</div>
         <img class="pic wide" src="img/genex_nou_cherestea.jpg" alt="Cherestea GENEX stivuită, imaginea reclamei de furnizor">
-        <div class="foot"><div class="txt"><span class="site">genexcom.ro/overview</span><div class="headline">Cherestea de la producător</div></div><button class="btn" type="button">Cere ofertă</button></div>
+        <div class="foot"><div class="txt"><span class="site">genexcom.ro/overview</span><div class="headline">Cherestea de la producător</div></div><a class="btn" href="https://genexcom.ro/overview" target="_blank" rel="noopener">Cere ofertă</a></div>
       </article>
 
       <article class="ad">
@@ -696,7 +717,7 @@ La GENEX producem peleți din brad și molid, cu certificare ENplus A1.
 🚛 Ai nevoie de livrare? Spune-ne localitatea și îți comunicăm disponibilitatea.
 📩 Cere prețul și rezervă-ți comanda!</div>
         <img class="pic wide" src="img/genex_nou_producator.jpg" alt="Peleți GENEX la sac, imaginea reclamei de producător local">
-        <div class="foot"><div class="txt"><span class="site">genexcom.ro/overview</span><div class="headline">GENEX – Producător local de peleți</div><div class="desc">Brad și molid · ENplus A1 · livrare 100 km</div></div><button class="btn" type="button">Cere ofertă</button></div>
+        <div class="foot"><div class="txt"><span class="site">genexcom.ro/overview</span><div class="headline">GENEX – Producător local de peleți</div><div class="desc">Brad și molid · ENplus A1 · livrare 100 km</div></div><a class="btn" href="https://genexcom.ro/overview" target="_blank" rel="noopener">Cere ofertă</a></div>
       </article>
 
       <article class="ad">
@@ -716,7 +737,7 @@ Pentru cantități de minimum 4 tone organizăm livrarea rapid. Pentru cantită�
 
 📞 Contactează-ne pentru prețuri și disponibilitate!</div>
         <img class="pic tall" src="img/genex_nou_sac.jpg" alt="Saci de peleți GENEX pe palet, imaginea reclamei">
-        <div class="foot"><div class="txt"><span class="site">genexcom.ro/overview</span><div class="headline">Peleți GENEX, și la sac</div></div><button class="btn" type="button">Cere ofertă</button></div>
+        <div class="foot"><div class="txt"><span class="site">genexcom.ro/overview</span><div class="headline">Peleți GENEX, și la sac</div></div><a class="btn" href="https://genexcom.ro/overview" target="_blank" rel="noopener">Cere ofertă</a></div>
       </article>
 
       <article class="ad">
@@ -736,7 +757,7 @@ Ai nevoie de mai puțin? Dacă poți aștepta, grupăm comenzile și livrăm în
 
 📩 Solicită o ofertă personalizată!</div>
         <img class="pic tall" src="img/genex_nou_livrare.jpg" alt="Peleți GENEX livrați la domiciliu, imaginea reclamei">
-        <div class="foot"><div class="txt"><span class="site">genexcom.ro/overview</span><div class="headline">Peleți GENEX, direct de la fabrică</div></div><button class="btn" type="button">Cere ofertă</button></div>
+        <div class="foot"><div class="txt"><span class="site">genexcom.ro/overview</span><div class="headline">Peleți GENEX, direct de la fabrică</div></div><a class="btn" href="https://genexcom.ro/overview" target="_blank" rel="noopener">Cere ofertă</a></div>
       </article>
     </div>
   </section>
@@ -761,7 +782,7 @@ Fie că stai o noapte sau mai multe, te așteptăm cu drag!
 📍 ZenStay Toplița
 📩 Rezervă pe site sau sună-ne: 0747 454 387</div>
         <img class="pic tall" src="img/zenstay_r2_trecere.jpg" alt="Apartament ZenStay Toplița, imaginea reclamei pentru oaspetele în trecere">
-        <div class="foot"><div class="txt"><span class="site">zenstay-aparthotel.ro</span><div class="headline">ZenStay Toplița, pentru pauza ta</div><div class="desc">Liniștea după drumul lung</div></div><button class="btn" type="button">Află mai multe</button></div>
+        <div class="foot"><div class="txt"><span class="site">zenstay-aparthotel.ro</span><div class="headline">ZenStay Toplița, pentru pauza ta</div><div class="desc">Liniștea după drumul lung</div></div><a class="btn" href="https://zenstay-aparthotel.ro" target="_blank" rel="noopener">Află mai multe</a></div>
       </article>
 
       <article class="ad">
@@ -777,7 +798,7 @@ Alege să te bucuri de timpul petrecut alături de cei dragi. Noi îți oferim c
 📍 ZenStay Toplița
 📩 Rezervă pe site sau sună-ne: 0747 454 387</div>
         <img class="pic wide" src="img/zenstay_r1_apartament.jpg" alt="Apartament ZenStay Toplița pentru familie, imaginea reclamei">
-        <div class="foot"><div class="txt"><span class="site">zenstay-aparthotel.ro</span><div class="headline">Apartamentul tău la munte, în Toplița</div><div class="desc">Bucătărie utilată și baie proprie</div></div><button class="btn" type="button">Află mai multe</button></div>
+        <div class="foot"><div class="txt"><span class="site">zenstay-aparthotel.ro</span><div class="headline">Apartamentul tău la munte, în Toplița</div><div class="desc">Bucătărie utilată și baie proprie</div></div><a class="btn" href="https://zenstay-aparthotel.ro" target="_blank" rel="noopener">Află mai multe</a></div>
       </article>
     </div>
 
@@ -828,7 +849,7 @@ Familia are 4 niveluri — intri exact la bugetul potrivit, iar dacă lemnul tă
 
 Finanțare prin credit sau leasing, vizionare la Hațeg. Trimite-ne tractorul și diametrele — primești recomandarea și oferta.</div>
         <img class="pic" src="img/niro_xylog.jpg" alt="Procesor de lemn XYLOG 410 în lucru, prins pe tractor">
-        <div class="foot"><div class="txt"><span class="site">nirostahl.ro</span><div class="headline">Ai tractor? Ai procesor.</div></div><button class="btn" type="button">Cere ofertă</button></div>
+        <div class="foot"><div class="txt"><span class="site">niro-stahl.ro</span><div class="headline">Ai tractor? Ai procesor.</div></div><a class="btn" href="https://niro-stahl.ro/" target="_blank" rel="noopener">Cere ofertă</a></div>
       </article>
 
       <article class="ad">
@@ -841,7 +862,7 @@ Verificată de noi înainte de recomandare. Factură de importator, service și 
 
 E un singur exemplar și stocul de utilaje rulate se schimbă des. Disponibilitatea, starea și prețul se confirmă la ofertă.</div>
         <img class="pic tall" src="img/niro_cs420_v1.jpg" alt="Contorul de ore al liniei CS 420 Pro, fotografiat pe utilaj">
-        <div class="foot"><div class="txt"><span class="site">nirostahl.ro</span><div class="headline">Disponibilă acum, nu peste luni</div></div><button class="btn" type="button">Cere ofertă</button></div>
+        <div class="foot"><div class="txt"><span class="site">niro-stahl.ro</span><div class="headline">Disponibilă acum, nu peste luni</div></div><a class="btn" href="https://niro-stahl.ro/" target="_blank" rel="noopener">Cere ofertă</a></div>
       </article>
 
       <article class="ad">
@@ -854,7 +875,7 @@ Verificată de noi înainte de recomandare. Factură de importator, service și 
 
 E un singur exemplar și stocul de utilaje rulate se schimbă des. Disponibilitatea, starea și prețul se confirmă la ofertă.</div>
         <img class="pic" src="img/niro_cs420.jpg" alt="Linia de tăiat și despicat CS 420 Pro în curtea Niro Stahl">
-        <div class="foot"><div class="txt"><span class="site">nirostahl.ro</span><div class="headline">Disponibilă acum, nu peste câteva luni</div></div><button class="btn" type="button">Cere ofertă</button></div>
+        <div class="foot"><div class="txt"><span class="site">niro-stahl.ro</span><div class="headline">Disponibilă acum, nu peste câteva luni</div></div><a class="btn" href="https://niro-stahl.ro/" target="_blank" rel="noopener">Cere ofertă</a></div>
       </article>
 
       <article class="ad">
@@ -869,7 +890,7 @@ Dacă ai trei de DA, Amix LP-450SP merită o discuție: tăiere cu circular Ø11
 
 Importăm utilaje forestiere din 2010. Service &amp; piese, finanțare credit/leasing, vizionare la Hațeg. Spune-ne diametrele, lungimile și volumul pe zi — primești o recomandare, nu un pliant.</div>
         <img class="pic wide" src="img/niro_lp450_3intrebari.jpg" alt="Linia Amix LP-450SP cu conveyor">
-        <div class="foot"><div class="txt"><span class="site">nirostahl.ro</span><div class="headline">3 întrebări înainte de ofertă</div></div><button class="btn" type="button">Cere ofertă</button></div>
+        <div class="foot"><div class="txt"><span class="site">niro-stahl.ro</span><div class="headline">3 întrebări înainte de ofertă</div></div><a class="btn" href="https://niro-stahl.ro/" target="_blank" rel="noopener">Cere ofertă</a></div>
       </article>
 
       <article class="ad">
@@ -886,7 +907,7 @@ Se potrivește dacă: bușteni 10–45 cm · trifazic 400 V · produci constant.
 
 Spune-ne diametrele și volumul zilnic. Îți spunem cinstit dacă e utilajul tău.</div>
         <img class="pic wide" src="img/niro_lp450_3intrebari.jpg" alt="Linia Amix LP-450SP cu conveyor">
-        <div class="foot"><div class="txt"><span class="site">nirostahl.ro</span><div class="headline">Calibrat pe 10–45 cm, de la 45.000 €</div></div><button class="btn" type="button">Trimite mesaj</button></div>
+        <div class="foot"><div class="txt"><span class="site">niro-stahl.ro</span><div class="headline">Calibrat pe 10–45 cm, de la 45.000 €</div></div><a class="btn" href="https://niro-stahl.ro/" target="_blank" rel="noopener">Trimite mesaj</a></div>
       </article>
 
       <article class="ad text-only">
@@ -902,7 +923,7 @@ Dacă se potrivesc, discutăm despre o linie care ia bușteanul întreg, îl pri
 Utilaj nou, fabricație Amix, Polonia. Importator din 2010, cu service și piese. Finanțare prin credit sau leasing. Îl poți vedea lucrând la Hațeg înainte să decizi.
 
 Spune-ne diametrele și volumul. Restul îți spunem noi.</div>
-        <div class="foot"><div class="txt"><span class="site">nirostahl.ro</span><div class="headline">Linia pornește de la 45.000 €</div></div><button class="btn" type="button">Vezi detalii</button></div>
+        <div class="foot"><div class="txt"><span class="site">niro-stahl.ro</span><div class="headline">Linia pornește de la 45.000 €</div></div><a class="btn" href="https://niro-stahl.ro/" target="_blank" rel="noopener">Vezi detalii</a></div>
       </article>
 
       <article class="ad">
@@ -915,7 +936,7 @@ Ai tractor cu PTO 540? Atunci ai deja motorul; îți lipsește doar unealta.
 
 Utilaj rulat, verificat de noi, cu factură de importator și vizionare la Hațeg. Disponibilitatea, starea și prețul se confirmă la ofertă.</div>
         <img class="pic tall" src="img/niro_cv22.jpg" alt="Despicător vertical CV22, 21 tone">
-        <div class="foot"><div class="txt"><span class="site">nirostahl.ro</span><div class="headline">21 t pentru lemnul care blochează</div></div><button class="btn" type="button">Vezi detalii</button></div>
+        <div class="foot"><div class="txt"><span class="site">niro-stahl.ro</span><div class="headline">21 t pentru lemnul care blochează</div></div><a class="btn" href="https://niro-stahl.ro/" target="_blank" rel="noopener">Vezi detalii</a></div>
       </article>
 
       <article class="ad">
@@ -928,7 +949,7 @@ Ce despică greu la alții, la 25 de tone trece.
 
 Utilaj rulat, verificat de noi înainte de recomandare, cu factură de importator și vizionare la Hațeg. Disponibilitatea, starea și prețul se confirmă la ofertă.</div>
         <img class="pic tall" src="img/niro_cv26.jpg" alt="Despicător vertical CV26, 25 tone">
-        <div class="foot"><div class="txt"><span class="site">nirostahl.ro</span><div class="headline">25 t pentru bușteanul imposibil</div></div><button class="btn" type="button">Vezi detalii</button></div>
+        <div class="foot"><div class="txt"><span class="site">niro-stahl.ro</span><div class="headline">25 t pentru bușteanul imposibil</div></div><a class="btn" href="https://niro-stahl.ro/" target="_blank" rel="noopener">Vezi detalii</a></div>
       </article>
 
       <article class="ad">
@@ -941,7 +962,7 @@ Pentru macarale medii, graiferul „cel mai mare" e o greșeală cel corect e ce
 
 Utilaj rulat, verificat de noi, cu factură de importator și vizionare la Hațeg. Disponibilitatea, starea și prețul se confirmă la ofertă.</div>
         <img class="pic tall" src="img/niro_gr35.jpg" alt="Graifer forestier GR 35">
-        <div class="foot"><div class="txt"><span class="site">nirostahl.ro</span><div class="headline">204 kg graifer, 6000 kg sarcină</div></div><button class="btn" type="button">Vezi detalii</button></div>
+        <div class="foot"><div class="txt"><span class="site">niro-stahl.ro</span><div class="headline">204 kg graifer, 6000 kg sarcină</div></div><a class="btn" href="https://niro-stahl.ro/" target="_blank" rel="noopener">Vezi detalii</a></div>
       </article>
 
       <article class="ad">
@@ -954,7 +975,7 @@ Ce macara ai? Există diferite tipuri de prindere, îți confirmăm compatibilit
 
 Utilaj rulat, verificat de noi înainte de recomandare, cu factură de importator și vizionare la Hațeg. Disponibilitatea, starea și prețul se confirmă la ofertă.</div>
         <img class="pic tall" src="img/niro_gr43.jpg" alt="Graifer forestier GR 43">
-        <div class="foot"><div class="txt"><span class="site">nirostahl.ro</span><div class="headline">Prinde mai mult dintr-o mișcare</div></div><button class="btn" type="button">Vezi detalii</button></div>
+        <div class="foot"><div class="txt"><span class="site">niro-stahl.ro</span><div class="headline">Prinde mai mult dintr-o mișcare</div></div><a class="btn" href="https://niro-stahl.ro/" target="_blank" rel="noopener">Vezi detalii</a></div>
       </article>
     </div>
 
@@ -987,7 +1008,7 @@ Utilaj rulat, verificat de noi înainte de recomandare, cu factură de importato
 Sticla asta de Vanilla Barista Syrup costă cât 4 cafele și ține o lună. Pui o doză peste cafea, apoi lapte, apoi gheață. Iced Vanilla Latte acasă, în 90 de secunde, fără drum, fără coadă.
 
 Zero zahăr. Zero calorii. Aroma e exact aia pe care o știi.</div>
-        <div class="foot"><div class="txt"><span class="site">thericedealer.ro</span><div class="headline">Iced Vanilla Latte acasă. Mai ieftin de 4 ori.</div></div><button class="btn" type="button">Cumpără</button></div>
+        <div class="foot"><div class="txt"><span class="site">thericedealer.ro</span><div class="headline">Iced Vanilla Latte acasă. Mai ieftin de 4 ori.</div></div><a class="btn" href="https://thericedealer.ro" target="_blank" rel="noopener">Cumpără</a></div>
       </article>
       <div class="sample">
         <span class="label">Alte două deschideri testate</span>
@@ -1121,8 +1142,19 @@ Zero zahăr. Zero calorii. Aroma e exact aia pe care o știi.</div>
       <span>Telefon <a href="tel:+40749675066">0749 675 066</a></span>
     </div>
   </footer>
-  <div class="signoff"><span>© 2026 Urzică Eduard PFA</span><span>Site realizat de Eduard Urzică</span><a href="#top">Înapoi sus ↑</a></div>
+  <div class="signoff"><span>© 2026 Urzică Eduard PFA</span><span>Site realizat de Eduard Urzică</span><a href="#top">Mergi la început ↑</a></div>
 
 </div>
+<script>
+(function(){
+  var nav=document.querySelector('.topnav'),btn=nav.querySelector('.menu-btn');
+  function set(o){nav.classList.toggle('open',o);btn.setAttribute('aria-expanded',o)}
+  btn.addEventListener('click',function(e){e.stopPropagation();set(!nav.classList.contains('open'))});
+  nav.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});
+  document.addEventListener('click',function(e){if(!nav.contains(e.target))set(false)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});
+  document.querySelectorAll('a[href="#top"]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();window.scrollTo({top:0,behavior:'smooth'});history.replaceState(null,'',location.pathname)})});
+})();
+</script>
 </body>
 </html>
