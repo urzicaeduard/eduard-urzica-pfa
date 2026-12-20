@@ -74,6 +74,42 @@
   p{margin:0}
   .lede{font-size:19px;color:var(--ink-2);max-width:62ch}
 
+  /* ---------- TOP NAV ---------- */
+  .topnav{
+    position:sticky;top:0;z-index:30;
+    display:flex;align-items:center;justify-content:space-between;gap:12px 20px;flex-wrap:wrap;
+    padding:13px 0;
+    background:rgba(251,250,247,.85);backdrop-filter:saturate(1.15) blur(10px);
+    -webkit-backdrop-filter:saturate(1.15) blur(10px);
+    border-bottom:1px solid var(--line);
+    font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;
+  }
+  .topnav .brand{color:var(--ink);font-weight:500;text-decoration:none}
+  .topnav ul{display:flex;gap:20px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+  .topnav a{color:var(--ink-2);text-decoration:none;transition:color .2s}
+  .topnav a:hover{color:var(--accent)}
+  .topnav a:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:2px}
+  .topnav .cta{
+    display:inline-flex;align-items:center;gap:7px;white-space:nowrap;
+    color:#fff;background:var(--accent);padding:8px 14px;border-radius:100px;letter-spacing:.06em;
+  }
+  .topnav .cta:hover{color:#fff;background:var(--ink)}
+  .topnav .cta svg{width:12px;height:12px}
+  @media (max-width:760px){.topnav ul{display:none}}
+  section[id],footer[id],#top{scroll-margin-top:72px}
+
+  /* CTA butom + legături către site */
+  .cta-btn{
+    display:inline-flex;align-items:center;gap:8px;
+    background:var(--accent);color:#fff;text-decoration:none;
+    font-family:var(--body);font-weight:600;font-size:16px;
+    padding:13px 24px;border-radius:100px;margin-bottom:26px;
+    transition:background .2s;
+  }
+  .cta-btn:hover{background:var(--ink)}
+  .contact a{color:var(--accent);text-decoration:none}
+  .contact a:hover{text-decoration:underline}
+
   /* ---------- HERO ---------- */
   header.hero{
     padding-block:72px 56px;
@@ -138,7 +174,11 @@
     font-size:11px;letter-spacing:.06em;text-transform:none;
     color:var(--accent);background:var(--accent-soft);
     padding:3px 10px;border-radius:100px;
+    text-decoration:none;white-space:nowrap;
   }
+  a.site-tag:hover{background:var(--accent);color:#fff}
+  .site-tag.alt{color:var(--ink-2);background:transparent;border:1px solid var(--line-strong)}
+  a.site-tag.alt:hover{color:var(--accent);border-color:var(--accent);background:transparent}
   .sec-head p{color:var(--ink-2);font-size:17px}
 
   .sub-head{margin:48px 0 20px;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
@@ -264,12 +304,25 @@
 <body>
 <div class="wrap">
 
+  <nav class="topnav" id="top" aria-label="Secțiuni">
+    <a class="brand" href="#top">Eduard Urzică</a>
+    <ul>
+      <li><a href="#genex">GeneX</a></li>
+      <li><a href="#zenstay">ZenStay</a></li>
+      <li><a href="#niro">Niro Stahl</a></li>
+      <li><a href="#idealist">Idealist</a></li>
+      <li><a href="#hidroplasto">Hidroplasto</a></li>
+      <li><a href="#certificari">Certificări</a></li>
+    </ul>
+    <a class="cta" href="#contact">Scrie-mi <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9.5l7-7M4 2.5h5.5V8"/></svg></a>
+  </nav>
+
   <header class="hero">
     <div class="avatar-ring"><img src="img/profil.jpg" alt="Eduard Urzică" width="900" height="900"></div>
     <div>
       <span class="eyebrow">Marketing, copywriting și web pentru firme</span>
       <h1>Eduard Urzică</h1>
-      <p class="role">Scriu reclamele și paginile pe care ajung oamenii din ele.</p>
+      <p class="role">Scriu reclame care aduc cereri de ofertă și construiesc paginile pe care oamenii veniți din ele devin clienți.</p>
       <div class="firm"><span>Urzică Eduard PFA</span><span>CUI 53983211</span><span>0749 675 066</span></div>
       <p class="lede">Mă ocup de tot ce ține o reclamă în picioare: copywriting, reclame pe Facebook, Instagram, TikTok și Google, pagini de site și web design, editare video, postări și automatizări cu AI. Mai jos nu sunt promisiuni, ci munca în sine — reclamele exact cum au rulat în conturile clienților, cu imaginile și cifrele lor.</p>
       <div class="tags">
@@ -287,13 +340,13 @@
     <div class="num"><b>485</b><span>cereri de contact generate din reclamă pentru GeneX Com, iunie–decembrie 2026</span></div>
     <div class="num"><b>349.111</b><span>afișări ale reclamelor GeneX în aceeași campanie</span></div>
     <div class="num"><b>10.466</b><span>afișări de pagină pe site-ul Niro Stahl, iunie–august 2026</span></div>
-    <div class="num"><b>25</b><span>reclame publicate pentru GeneX, Niro Stahl și ZenStay, cu textul integral mai jos</span></div>
+    <div class="num"><b>29</b><span>reclame publicate pentru GeneX, Niro Stahl și ZenStay, cu textul integral mai jos</span></div>
   </div>
 
   <!-- ================= GENEX ================= -->
   <section id="genex">
     <div class="sec-head">
-      <div class="client">GeneX Com · Sărmaș, Harghita (cifră de afaceri 37,5 M RON, conform paginii /overview) <span class="site-tag">site realizat de mine</span></div>
+      <div class="client">GeneX Com · Sărmaș, Harghita (cifră de afaceri 37,5 M RON, conform paginii /overview) <a class="site-tag" href="https://genexcom.ro/overview" target="_blank" rel="noopener">site realizat de noi · genexcom.ro ↗</a></div>
       <h2>Peleți ENplus A1 pe o piață plină de saci fără etichetă</h2>
       <p>Producător de peleți, cherestea și lemn de foc, cu fabrică din 1995. Piața de peleți e plină de saci fără etichetă, unde omul nu știe ce arde în centrală. Fiecare reclamă pornește de la neîncrederea asta și pune în față certificatul cu număr, nu prețul. Cele patru reclame de mai jos au rulat în contul Meta al clientului între iunie și august 2026, cu textul și imaginile de aici.</p>
     </div>
@@ -527,12 +580,144 @@ Plătești o dată și rămâne frumos. Trimite dimensiunile → ofertă în 24h
         <div class="foot"><div class="txt"><span class="site">genexcom.ro/overview</span><div class="headline">Lambriu la standard de fabrică, nu de improvizație</div><div class="desc">18 mm uniform, canturi teșite, de la producător.</div></div><button class="btn" type="button">Cere ofertă</button></div>
       </article>
     </div>
+    <div class="sub-head"><h3>Reclame noi, din noiembrie 2026</h3><small>campania de iarnă, cu alt unghi pe fiecare reclamă</small></div>
+    <p class="note">Aceeași fabrică, alt sezon. Pentru iarnă am scris reclame separate pe fiecare motiv de cumpărare — producător local, cumpărat la sac, livrare acasă, cherestea pentru firme — ca fiecare cumpărător să dea peste cea care îi vorbește lui. Rulează acum în contul Meta al clientului.</p>
+    <div class="ads">
+      <article class="ad">
+        <div class="head"><div class="logo">G</div><div class="who"><b>Genex Com</b><span>Sponsorizat · cherestea B2B</span></div><span class="date">nov. 2026</span></div>
+        <div class="body">CAUȚI UN FURNIZOR DE CHERESTEA?
+
+GENEX COM SRL îți oferă soluții de aprovizionare cu cherestea din brad și molid, direct de la producător.
+
+Colaborăm cu:
+• Firme de construcții
+• Constructori și antreprenori
+• Dezvoltatori imobiliari
+• Depozite de materiale de construcții
+• Producători de structuri și case din lemn
+
+📐 Debităm și pregătim cheresteaua conform dimensiunilor solicitate.
+💧 Disponibilă verde sau uscată.
+🪵 Grinzi, dulapi, scândură și rigle.
+🚛 Transport disponibil, în funcție de comandă și destinație.
+
+Ai un necesar concret? Trimite-ne dimensiunile, cantitățile și specificațiile dorite.
+
+📩 Solicită o ofertă de la producător!
+GENEX – Partenerul tău pentru aprovizionarea cu cherestea.</div>
+        <img class="pic wide" src="img/genex_nou_cherestea.jpg" alt="Cherestea GENEX stivuită, imaginea reclamei de furnizor">
+        <div class="foot"><div class="txt"><span class="site">genexcom.ro/overview</span><div class="headline">Cherestea de la producător</div></div><button class="btn" type="button">Cere ofertă</button></div>
+      </article>
+
+      <article class="ad">
+        <div class="head"><div class="logo">G</div><div class="who"><b>Genex Com</b><span>Sponsorizat · producător local</span></div><span class="date">dec. 2026</span></div>
+        <div class="body">🌲 GENEX – PRODUCĂTOR LOCAL DE PELEȚI!
+
+Căutați peleți de calitate pentru sezonul rece?
+La GENEX producem peleți din brad și molid, cu certificare ENplus A1.
+
+🏭 Peleții pot fi achiziționați direct de la fabrica noastră care se află în Comuna Sărmaș, județul Harghita sau putem să îi livrăm în limita unei raze de 100 km în funcție de disponibilitatea noastră pentru o comandă minimă de 4 tone.
+
+📦 Dacă vrei să cumperi la sac? Te așteptăm să-i ridici cu mașina proprie
+🚛 Ai nevoie de livrare? Spune-ne localitatea și îți comunicăm disponibilitatea.
+📩 Cere prețul și rezervă-ți comanda!</div>
+        <img class="pic wide" src="img/genex_nou_producator.jpg" alt="Peleți GENEX la sac, imaginea reclamei de producător local">
+        <div class="foot"><div class="txt"><span class="site">genexcom.ro/overview</span><div class="headline">GENEX – Producător local de peleți</div><div class="desc">Brad și molid · ENplus A1 · livrare 100 km</div></div><button class="btn" type="button">Cere ofertă</button></div>
+      </article>
+
+      <article class="ad">
+        <div class="head"><div class="logo">G</div><div class="who"><b>Genex Com</b><span>Sponsorizat · cumperi la sac</span></div><span class="date">nov. 2026</span></div>
+        <div class="body">La peleți GENEX poți cumpăra și la sac! 🔥
+
+Ai nevoie de 5 saci? 10 saci? 20 de saci?
+
+Te așteptăm direct la fabrica noastră din Sărmaș, județul Harghita.
+🌲 Peleți din brad și molid
+🏅 Certificați ENplus A1
+📦 65 de saci/palet
+🏭 Direct de la producător
+🚛 Livrare disponibilă în limita unei raze de 100 km.
+
+Pentru cantități de minimum 4 tone organizăm livrarea rapid. Pentru cantități mai mici, putem grupa comenzile și livra în maximum 5-7 zile.
+
+📞 Contactează-ne pentru prețuri și disponibilitate!</div>
+        <img class="pic tall" src="img/genex_nou_sac.jpg" alt="Saci de peleți GENEX pe palet, imaginea reclamei">
+        <div class="foot"><div class="txt"><span class="site">genexcom.ro/overview</span><div class="headline">Peleți GENEX, și la sac</div></div><button class="btn" type="button">Cere ofertă</button></div>
+      </article>
+
+      <article class="ad">
+        <div class="head"><div class="logo">G</div><div class="who"><b>Genex Com</b><span>Sponsorizat · livrare acasă</span></div><span class="date">nov. 2026</span></div>
+        <div class="body">🚛 PELEȚII GENEX POT AJUNGE DIRECT LA TINE!
+
+Locuiești în Harghita sau în apropiere?
+
+Noi producem peleți din rășinoase, brad și molid, certificați ENplus A1, iar acum îți oferim și posibilitatea livrării direct la domiciliu!
+
+📍 Sediu: Sărmaș, județul Harghita.
+🚛 Rază de livrare: până la 100 km.
+📦 65 de saci/palet.
+
+Comandă minimă pentru livrare rapidă: 4 tone.
+Ai nevoie de mai puțin? Dacă poți aștepta, grupăm comenzile și livrăm în maximum 5-7 zile.
+
+📩 Solicită o ofertă personalizată!</div>
+        <img class="pic tall" src="img/genex_nou_livrare.jpg" alt="Peleți GENEX livrați la domiciliu, imaginea reclamei">
+        <div class="foot"><div class="txt"><span class="site">genexcom.ro/overview</span><div class="headline">Peleți GENEX, direct de la fabrică</div></div><button class="btn" type="button">Cere ofertă</button></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ================= ZENSTAY ================= -->
+  <section id="zenstay">
+    <div class="sec-head">
+      <div class="client">ZenStay Aparthotel · Toplița, Harghita <a class="site-tag alt" href="https://zenstay-aparthotel.ro" target="_blank" rel="noopener">zenstay-aparthotel.ro ↗</a></div>
+      <h2>Nu o cameră de hotel. Un apartament în Toplița, cu bucătărie cu tot</h2>
+      <p>ZenStay e un aparthotel din Toplița, municipiu în inima Harghitei: apartamente cu baie proprie și bucătărie utilată, nu camere de hotel. Îl caută doi oameni, din motive diferite — cel aflat pe drum, care vrea o noapte bună și un duș, și familia care vine câteva zile la munte. Am scris câte o reclamă pentru fiecare, pornind de la ce caută omul ei. Același proprietar ca GeneX. Rulează în contul Meta din noiembrie 2026.</p>
+    </div>
+
+    <div class="ads">
+      <article class="ad">
+        <div class="head"><div class="logo">Z</div><div class="who"><b>ZenStay Aparthotel</b><span>Sponsorizat · omul în trecere</span></div><span class="date">11 nov. 2026</span></div>
+        <div class="body">Fie că ești în trecere, călătorești în interes de serviciu sau ai nevoie de o pauză înainte de a-ți continua drumul, ZenStay îți pune la dispoziție un spațiu confortabil și primitor.
+
+Apartamentele noastre dispun de baie proprie și bucătărie utilată, astfel încât să ai la îndemână tot ce îți trebuie pentru un sejur plăcut.
+
+Fie că stai o noapte sau mai multe, te așteptăm cu drag!
+
+📍 ZenStay Toplița
+📩 Rezervă pe site sau sună-ne: 0747 454 387</div>
+        <img class="pic tall" src="img/zenstay_r2_trecere.jpg" alt="Apartament ZenStay Toplița, imaginea reclamei pentru oaspetele în trecere">
+        <div class="foot"><div class="txt"><span class="site">zenstay-aparthotel.ro</span><div class="headline">ZenStay Toplița, pentru pauza ta</div><div class="desc">Liniștea după drumul lung</div></div><button class="btn" type="button">Află mai multe</button></div>
+      </article>
+
+      <article class="ad">
+        <div class="head"><div class="logo">Z</div><div class="who"><b>ZenStay Aparthotel</b><span>Sponsorizat · familia la munte</span></div><span class="date">11 nov. 2026</span></div>
+        <div class="body">Fie că plănuiești un weekend în familie, o escapadă de câteva zile sau o vacanță în care să te bucuri de liniște și relaxare, ZenStay Toplița este locul în care confortul te întâmpină de la primul pas.
+
+🏡 Apartamente primitoare, ideale pentru 2 adulți și 2 copii
+✨ Baie proprie pentru intimitate și confort
+🍽️ Bucătărie utilată, pentru libertatea de a-ți organiza sejurul așa cum îți dorești
+
+Alege să te bucuri de timpul petrecut alături de cei dragi. Noi îți oferim cadrul potrivit!
+
+📍 ZenStay Toplița
+📩 Rezervă pe site sau sună-ne: 0747 454 387</div>
+        <img class="pic wide" src="img/zenstay_r1_apartament.jpg" alt="Apartament ZenStay Toplița pentru familie, imaginea reclamei">
+        <div class="foot"><div class="txt"><span class="site">zenstay-aparthotel.ro</span><div class="headline">Apartamentul tău la munte, în Toplița</div><div class="desc">Bucătărie utilată și baie proprie</div></div><button class="btn" type="button">Află mai multe</button></div>
+      </article>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><b>84.378</b><span>afișări ale celor două reclame, din nov. 2026</span></div>
+      <div class="stat"><b>39.645</b><span>persoane distincte care le-au văzut</span></div>
+      <div class="stat"><b>3.684</b><span>accesări ale site-ului din cele două reclame</span></div>
+    </div>
   </section>
 
   <!-- ================= NIRO STAHL ================= -->
   <section id="niro">
     <div class="sec-head">
-      <div class="client">Niro Stahl Impex · Hațeg, Hunedoara <span class="site-tag">site realizat de mine</span></div>
+      <div class="client">Niro Stahl Impex · Hațeg, Hunedoara <a class="site-tag" href="https://niro-stahl.ro/" target="_blank" rel="noopener">site realizat de noi · niro-stahl.ro ↗</a></div>
       <h2>Utilaje forestiere: reclame care spun cui i se potrivește utilajul, nu doar ce specificații are</h2>
       <p>Importator de utilaje forestiere și agricole din 2010. Cumpărătorul de despicător sau de linie de tăiat nu are nevoie de un catalog, are nevoie să știe dacă modelul i se potrivește la volumul și diametrul cu care lucrează. Cele zece reclame de mai jos au rulat în contul Meta al clientului în iulie și august 2026, cu textul și imaginile de aici.</p>
     </div>
@@ -694,57 +879,10 @@ Utilaj rulat, verificat de noi înainte de recomandare, cu factură de importato
     </div>
   </section>
 
-  <!-- ================= ZENSTAY ================= -->
-  <section id="zenstay">
-    <div class="sec-head">
-      <div class="client">ZenStay Aparthotel · Toplița, Harghita</div>
-      <h2>Un aparthotel într-un oraș de trecere, scris pentru doi oaspeți diferiți</h2>
-      <p>Toplița e oraș de trecere spre Harghita, așa că ZenStay prinde două feluri de oaspeți: omul prins pe drum, care vrea o noapte și un duș, și familia care își plănuiește câteva zile la munte. Am scris câte o reclamă pentru fiecare. Amândouă vând același lucru — apartament cu baie proprie și bucătărie utilată, nu cameră de hotel — dar pornesc din motive diferite. Au rulat în contul Meta al clientului din noiembrie 2026, cu textul și imaginile de aici.</p>
-    </div>
-
-    <div class="ads">
-      <article class="ad">
-        <div class="head"><div class="logo">Z</div><div class="who"><b>ZenStay Aparthotel</b><span>Sponsorizat · omul în trecere</span></div><span class="date">11 nov. 2026</span></div>
-        <div class="body">Fie că ești în trecere, călătorești în interes de serviciu sau ai nevoie de o pauză înainte de a-ți continua drumul, ZenStay îți pune la dispoziție un spațiu confortabil și primitor.
-
-Apartamentele noastre dispun de baie proprie și bucătărie utilată, astfel încât să ai la îndemână tot ce îți trebuie pentru un sejur plăcut.
-
-Fie că stai o noapte sau mai multe, te așteptăm cu drag!
-
-📍 ZenStay Toplița
-📩 Rezervă pe site sau sună-ne: 0747 454 387</div>
-        <img class="pic tall" src="img/zenstay_r2_trecere.jpg" alt="Apartament ZenStay Toplița, imaginea reclamei pentru oaspetele în trecere">
-        <div class="foot"><div class="txt"><span class="site">zenstay-aparthotel.ro</span><div class="headline">ZenStay Toplița, pentru pauza ta</div><div class="desc">Liniștea după drumul lung</div></div><button class="btn" type="button">Află mai multe</button></div>
-      </article>
-
-      <article class="ad">
-        <div class="head"><div class="logo">Z</div><div class="who"><b>ZenStay Aparthotel</b><span>Sponsorizat · familia la munte</span></div><span class="date">11 nov. 2026</span></div>
-        <div class="body">Fie că plănuiești un weekend în familie, o escapadă de câteva zile sau o vacanță în care să te bucuri de liniște și relaxare, ZenStay Toplița este locul în care confortul te întâmpină de la primul pas.
-
-🏡 Apartamente primitoare, ideale pentru 2 adulți și 2 copii
-✨ Baie proprie pentru intimitate și confort
-🍽️ Bucătărie utilată, pentru libertatea de a-ți organiza sejurul așa cum îți dorești
-
-Alege să te bucuri de timpul petrecut alături de cei dragi. Noi îți oferim cadrul potrivit!
-
-📍 ZenStay Toplița
-📩 Rezervă pe site sau sună-ne: 0747 454 387</div>
-        <img class="pic wide" src="img/zenstay_r1_apartament.jpg" alt="Apartament ZenStay Toplița pentru familie, imaginea reclamei">
-        <div class="foot"><div class="txt"><span class="site">zenstay-aparthotel.ro</span><div class="headline">Apartamentul tău la munte, în Toplița</div><div class="desc">Bucătărie utilată și baie proprie</div></div><button class="btn" type="button">Află mai multe</button></div>
-      </article>
-    </div>
-
-    <div class="stats">
-      <div class="stat"><b>84.378</b><span>afișări ale celor două reclame, din nov. 2026</span></div>
-      <div class="stat"><b>39.645</b><span>persoane distincte care le-au văzut</span></div>
-      <div class="stat"><b>3.684</b><span>accesări ale site-ului din cele două reclame</span></div>
-    </div>
-  </section>
-
   <!-- ================= RICE DEALER ================= -->
   <section id="rice-dealer">
     <div class="sec-head">
-      <div class="client">The Rice Dealer · sirop de cafea fără calorii</div>
+      <div class="client">The Rice Dealer · sirop de cafea fără calorii <span class="site-tag alt">doar reclame</span> <a class="site-tag alt" href="https://thericedealer.ro" target="_blank" rel="noopener">thericedealer.ro ↗</a></div>
       <h2>Calculul pe care cumpărătorul nu și-l face singur</h2>
       <p>Cine cumpără sirop de cafea nu se gândește că își face, de fapt, o cafenea acasă. Reclama face socoteala în locul lui: cât dă pe aceeași cafea afară, de câte ori pe săptămână, cât iese asta într-o lună.</p>
     </div>
@@ -770,11 +908,15 @@ Zero zahăr. Zero calorii. Aroma e exact aia pe care o știi.</div>
   <!-- ================= IDEALIST ================= -->
   <section id="idealist">
     <div class="sec-head">
-      <div class="client">Idealist Shop · magazin online, Augsburg, Germania <span class="site-tag">site realizat de mine</span></div>
-      <h2>Un program de afiliere Awin scris de la zero, în germană</h2>
-      <p>Magazinul (produse pentru bebeluși și familie, livrare în Germania, Austria și Elveția) voia parteneri care să le recomande produsele, nu cupoane și cashback care mănâncă marja fără să aducă clienți noi. Poziționarea programului e scrisă direct în germană, limba în care Awin și partenerii citesc profilul.</p>
+      <div class="client">Idealist Shop · magazin online, Augsburg, Germania <a class="site-tag" href="https://www.idealistshop.de/" target="_blank" rel="noopener">site realizat de noi · idealistshop.de ↗</a></div>
+      <h2>Un magazin online german, construit de la zero, cu peste 100 de pagini de produs</h2>
+      <p>Idealist Shop vinde produse pentru bebeluși și familie în Germania, Austria și Elveția. I-am construit magazinul online de la zero și am scris peste 100 de pagini de produs direct în germană — fiecare cu descriere, specificații și un text care vinde, nu doar nume și preț. Tot în germană am scris și programul de afiliere din Awin, prin care magazinul își găsește partenerii.</p>
     </div>
     <div class="samples">
+      <div class="sample">
+        <span class="label">Magazinul, construit de la zero</span>
+        <p class="small">Peste 100 de pagini de produs scrise direct în germană — cărucioare, marsupii, scaune de masă și altele. Fiecare pagină are descriere, specificații și un text care îi spune părintelui de ce i se potrivește produsul, nu doar cât costă.</p>
+      </div>
       <div class="sample">
         <span class="label">Poziționarea programului, în germană</span>
         <p class="small">„Idealist Shop ist ein Onlineshop aus Augsburg mit rund 75 Produkten für Baby und Familie, zum Beispiel Kinderwagen, Babytragen, Wickelrucksäcke und Hochstühle. Wir liefern nach Deutschland, Österreich und in die Schweiz. Mit dem Partnerprogramm möchten wir mit Elternblogs, Ratgeberseiten, Vergleichsportalen und Content Creatorn rund um Schwangerschaft und Baby zusammenarbeiten, die unsere Produkte ihren Lesern empfehlen. Die Vergütung erfolgt ausschließlich über Provisionen auf bestätigte Verkäufe, gestaffelt nach Warenwert."</p>
@@ -790,7 +932,7 @@ Zero zahăr. Zero calorii. Aroma e exact aia pe care o știi.</div>
   <!-- ================= HIDROPLASTO ================= -->
   <section id="hidroplasto">
     <div class="sec-head">
-      <div class="client">Hidroplasto · materiale hidroizolante <span class="site-tag">proiect livrat</span></div>
+      <div class="client">Hidroplasto · materiale hidroizolante <span class="site-tag">proiect livrat</span> <a class="site-tag alt" href="https://www.hidroplasto.ro" target="_blank" rel="noopener">hidroplasto.ro ↗</a></div>
       <h2>Aproape 200 de fișe tehnice de produs, refăcute de la zero</h2>
       <p>Hidroplasto are un catalog mare de materiale pentru hidroizolații, iar fișele tehnice erau incomplete și inconsecvente, unele trunchiate la jumătate. Le-am refăcut, produs cu produs, în fișe complete și structurate la fel: aceleași rubrici, aceleași unități de măsură, aceleași date tehnice mereu la locul lor.</p>
     </div>
@@ -847,14 +989,16 @@ Zero zahăr. Zero calorii. Aroma e exact aia pe care o știi.</div>
     </div>
   </section>
 
-  <footer>
+  <footer id="contact">
     <span class="eyebrow">Contact</span>
-    <h2>Asta pot să fac și pentru voi.</h2>
-    <p class="lede">Fiecare text de mai sus a pornit de la o observație concretă despre firmă sau despre reclamele ei, nu de la un șablon. Vă pot prelua la fel reclamele și paginile de site, dar și web designul, editările video, postările de Facebook și Instagram și automatizările cu AI — tot ce ține o campanie în mișcare. Dacă vreți să vedeți cum arată pentru produsele voastre, spuneți-mi și vă scriu o mostră.</p>
+    <h2>Îți scriu o mostră pe produsul tău. Apoi decizi.</h2>
+    <p class="lede">Tot ce vezi mai sus a pornit de la ceva concret despre firmă — produsul, reclamele, omul care cumpără — nu de la un șablon lipit peste alt client. Spune-mi ce vinzi și îți scriu o mostră pe produsul tău, ca să vezi tonul înainte să batem palma. Reclame, pagini de site, web design, editare video, postări sau automatizări cu AI — cât sau cât de puțin ai nevoie.</p>
+    <a class="cta-btn" href="mailto:eduardurzica.work@gmail.com?subject=Vreau%20o%20mostr%C4%83">Scrie-mi <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:14px;height:14px"><path d="M2.5 9.5l7-7M4 2.5h5.5V8"/></svg></a>
     <div class="contact">
       <b>Eduard Urzică</b>
       <span>Urzică Eduard PFA · CUI <strong>53983211</strong></span>
-      <span>Telefon <strong>0749 675 066</strong></span>
+      <span>Email <a href="mailto:eduardurzica.work@gmail.com">eduardurzica.work@gmail.com</a></span>
+      <span>Telefon <a href="tel:+40749675066">0749 675 066</a></span>
     </div>
   </footer>
 
