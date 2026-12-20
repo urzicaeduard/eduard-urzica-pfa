@@ -315,6 +315,60 @@
     .num,.num+.num{padding:18px 0;border-right:0;border-bottom:1px solid var(--line)}
     .num:last-child{border-bottom:0}
   }
+  /* ---------- MOBIL: nimic nu iese din ecran ---------- */
+  html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+  .sec-head{grid-template-columns:minmax(0,1fr)}
+  h1,h2,h3,p,.sample,.ad .body,.contact,.cert{overflow-wrap:break-word}
+  .ad .foot .site,.contact a,.cert .meta code{overflow-wrap:anywhere}
+  .ad .who{min-width:0}
+  @media (max-width:700px){
+    body{font-size:16px;padding-inline:16px}
+    section[id],footer[id],#top{scroll-margin-top:104px}
+    .topnav{padding:10px 0;gap:8px 12px}
+    .topnav ul{gap:16px;margin-inline:-16px;padding-inline:16px;width:calc(100% + 32px)}
+    .topnav ul a{display:inline-block;padding-block:6px}
+    .hero h1{font-size:clamp(38px,12vw,52px)}
+    .hero .role{font-size:19px}
+    .lede{font-size:17px}
+    .firm{display:flex;font-size:12.5px;gap:2px 18px}
+    .firm span+span::before{content:none}
+    h2{font-size:clamp(26px,7.4vw,32px)}
+    h3,.sub-head h3{font-size:21px}
+    .sec-head{margin-bottom:28px}
+    .sec-head .client{font-size:12px;letter-spacing:.08em;gap:8px}
+    .site-tag{white-space:normal;line-height:1.35;padding:5px 10px;border-radius:10px}
+    .sub-head{margin:38px 0 16px;gap:6px 12px}
+    .ads{gap:20px}
+    .ad .head{padding:12px 14px 8px;gap:10px;flex-wrap:wrap}
+    .ad .date{margin-left:0;width:100%;padding-left:48px;margin-top:-6px}
+    .ad .body{padding:4px 14px 12px;font-size:15px}
+    .ad .foot{padding:12px 14px;gap:10px}
+    .ad .foot .btn{padding:8px 11px;font-size:13px}
+    .ad:hover{transform:none}
+    .sample{padding:18px}
+    .sample p{font-size:18px}
+    .sample p.small{font-size:15.5px}
+    .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 16px}
+    .stat b{font-size:28px}
+    .stat span{font-size:13.5px;display:block;line-height:1.4}
+    .num b{font-size:38px}
+    #raul,#idealist,#veyro{padding-inline:18px;margin-inline:-4px}
+    footer{padding:40px 20px;margin-block:48px 16px}
+    footer h2{font-size:clamp(30px,9vw,40px)}
+    .contact{width:100%;min-width:0;font-size:14px}
+    .cta-btn{padding:13px 22px}
+    .signoff{flex-direction:column;gap:6px;padding-bottom:28px}
+  }
+  @media (max-width:420px){
+    .numbers{grid-template-columns:repeat(2,minmax(0,1fr));padding:4px 18px}
+    .num,.num+.num{padding:18px 0;border-bottom:0;border-right:0}
+    .num:nth-child(odd){padding-right:12px;border-right:1px solid var(--line)}
+    .num:nth-child(even){padding-left:14px}
+    .num:nth-child(-n+2){border-bottom:1px solid var(--line)}
+    .num b{font-size:32px}
+    .num span{font-size:13px}
+  }
+  @media (max-width:350px){.num b{font-size:26px}.stat b{font-size:25px}.hero h1{font-size:36px}}
   @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none !important}}
 </style>
 </head>
